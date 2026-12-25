@@ -189,7 +189,9 @@ main > section > h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); max-width: 22ch; 
 
   .ev { position: absolute; left: calc(var(--at) * 1%); top: 0; height: 100%; width: 0; padding: 1.35rem 0 0; flex-wrap: nowrap; gap: 0.4rem; white-space: nowrap; border-radius: 0; }
   .ev .what { order: -1; font-size: 0.85rem; }
-  .ev time { min-width: 0; font-size: 0.78rem; }
+  /* flex: none keeps each date at its full width inside the zero-width marker, so end dates
+     right-align to their day and a finding tag sits after the date instead of on top of it. */
+  .ev time { min-width: 0; flex: none; font-size: 0.78rem; }
   .ev .kind, .ev.edge .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .ev.doc { margin-left: -0.4rem; }
@@ -205,6 +207,10 @@ main > section > h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); max-width: 22ch; 
   .ev.bill::before { left: -1px; top: 1.2rem; width: 2px; height: 4.15rem; background: repeating-linear-gradient(180deg, var(--ink) 0 4px, transparent 4px 7px); box-shadow: none; }
   .ev.bill.flag::before { width: 3px; left: -1.5px; height: 4.15rem; background: repeating-linear-gradient(180deg, var(--plum) 0 4px, transparent 4px 7px); box-shadow: none; }
   .ev.bill.flag .what { color: var(--plum); font-weight: 600; }
+  /* A flagged billing date (EP-3: billed before the episode starts) carries a tag, which is too
+     long to run right of the line on narrow desktops; set it left of the line, before the start. */
+  .ev.bill.flag { justify-content: flex-end; padding-left: 0; }
+  .ev.bill.flag > :last-child { margin-right: 0.35rem; }
   .ev.doc::before { z-index: 1; }
 
   .ev:target { background: none; }
